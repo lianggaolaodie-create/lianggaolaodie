@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="wrap">
-<div class="top"><div class="brand">🍡 老爹．涼糕｜超商冷藏寄放訂購</div><div class="muted">每個口味的數量由客人自行選擇。最低訂購 2 盒，可混搭不同口味。</div></div>
+<div class="top"><div class="brand">🍡 老爹．涼糕｜超商冷藏寄放訂購</div><div class="muted">每個口味的數量由客人自行選擇，可混搭不同口味。最低盒數及運送費依訂單成立日期自動計算。</div></div>
 <div id="closed" class="card closed" style="display:none"></div>
 <form id="orderForm">
 <div class="card"><h2>① 選擇訂購日期</h2><div class="field"><label>開放日期 <span class="req">*</span></label><select id="orderDate" class="date-select" required><option value="">讀取中…</option></select></div><div class="muted">只顯示後台已開放線上訂購的日期。</div></div>
@@ -19,28 +19,28 @@
 <div class="card"><h2>④ 選擇超商寄放方式</h2><div id="pickupChoices" class="choice"></div><div class="field"><label>門市名稱 <span class="req">*</span></label><input id="storeName" required placeholder="例如：新北市板橋○○店（需包含縣市）"></div><div class="field"><label>門市地址</label><input id="storeAddress" placeholder="可填門市地址"></div></div>
 <div class="card"><h2>⑤ 訂購人資料</h2><div class="field"><label>姓名 <span class="req">*</span></label><input id="customerName" required autocomplete="name" placeholder="請輸入姓名"></div><div class="field"><label>手機 <span class="req">*</span></label><input id="customerPhone" required autocomplete="tel" inputmode="tel" placeholder="請輸入手機號碼"></div></div>
 <div class="card"><h2>⑥ 匯款資訊</h2><div class="bank">匯款資料／付款問題請洽詢官方 LINE：<a class="line-link" href="https://line.me/R/ti/p/@502iugah" target="_blank" rel="noopener">@502iugah｜點此直接聯絡官方 LINE</a></div><div class="field"><label>匯款後五碼 <span class="req">*</span></label><input id="last5" required maxlength="5" minlength="5" pattern="[0-9]{5}" inputmode="numeric" placeholder="請填 5 位數字"><div class="muted">未填寫匯款後五碼，訂單無法送出。</div></div><div class="field"><label>備註</label><textarea id="notes" rows="3" maxlength="500" placeholder="其他需要告知我們的事項"></textarea></div></div>
-<div class="card"><h2>⑦ 訂單金額</h2><div class="summary"><div class="sumrow"><span>涼糕總數</span><b id="totalQty">0 盒</b></div><div class="sumrow"><span>涼糕小計</span><b>NT$ <span id="productTotal">0</span></b></div><div class="sumrow"><span>超商寄放費</span><b>NT$ <span id="storageFee">0</span></b></div><div class="sumrow total"><span>應付總額</span><span>NT$ <span id="grandTotal">0</span></span></div></div><div id="minimumNotice" class="notice err">最低訂購 2 盒，目前 0 盒。</div><button class="btn" id="submitBtn" type="submit" style="margin-top:14px" disabled>送出訂單</button><div id="msg"></div></div>
+<div class="card"><h2>⑦ 訂單金額</h2><div class="summary"><div class="sumrow"><span>涼糕總數</span><b id="totalQty">0 盒</b></div><div class="sumrow"><span>涼糕小計</span><b>NT$ <span id="productTotal">0</span></b></div><div class="sumrow"><span>運送費</span><b>NT$ <span id="deliveryFee">0</span></b></div><div class="sumrow"><span>超商寄放費</span><b>NT$ <span id="storageFee">0</span></b></div><div class="sumrow total"><span>應付總額</span><span>NT$ <span id="grandTotal">0</span></span></div></div><div id="minimumNotice" class="notice err">最低訂購 2 盒，目前 0 盒。</div><button class="btn" id="submitBtn" type="submit" style="margin-top:14px" disabled>送出訂單</button><div id="msg"></div></div>
 </form>
 <div id="result" class="card result"><h2>訂單已建立</h2><p>請記下你的訂單編號，並依訂單總額完成匯款。</p><div id="resultOrder" class="order-number"></div><div id="resultDetail" class="muted" style="margin-top:10px"></div><button class="btn" type="button" onclick="location.reload()" style="margin-top:14px">重新訂購</button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://yemzdwxtyosuaczsqwea.supabase.co';const SUPABASE_KEY='sb_publishable_7b4hgNL68yiYbec7fXToYQ_UxPE4sEB';const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const $=id=>document.getElementById(id);let flavors=[],fees={},selectedDate='';
-const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'});const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));const formatDate=d=>{const p=d.split('-');return p.length===3?p[0]+'年'+Number(p[1])+'月'+Number(p[2])+'日':d};
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'});const POLICY_START='2027-02-10';const policyActive=()=>today()>=POLICY_START;const minimumQty=()=>policyActive()?1:2;const deliveryFeeFor=qty=>policyActive()&&qty<4?190:0;const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));const formatDate=d=>{const p=d.split('-');return p.length===3?p[0]+'年'+Number(p[1])+'月'+Number(p[2])+'日':d};
 function setMsg(text,error=false){$('msg').innerHTML='<div class="notice '+(error?'err':'ok')+'">'+esc(text)+'</div>'}function setClosed(t){$('closed').style.display='block';$('closed').textContent=t;$('orderForm').style.display='none'}
 async function init(){try{const settings=await sb.from('daily_order_settings').select('order_date,ordering_enabled').gte('order_date',today()).eq('ordering_enabled',true).order('order_date',{ascending:true});if(settings.error)return setClosed('訂購日期設定讀取失敗，請稍後再試。');const dates=settings.data||[];if(!dates.length)return setClosed('目前沒有已開放的線上訂購日期。');$('orderDate').innerHTML=dates.map(x=>'<option value="'+esc(x.order_date)+'">'+formatDate(x.order_date)+'</option>').join('');selectedDate=dates[0].order_date;$('orderDate').value=selectedDate;$('orderDate').addEventListener('change',()=>{selectedDate=$('orderDate').value;loadDate(selectedDate)});const ps=await sb.from('pickup_settings').select('familymart_enabled,familymart_fee,seven_eleven_enabled,seven_eleven_fee').limit(1).maybeSingle();if(ps.error||!ps.data)return setClosed('目前無法讀取超商寄放設定。');fees={familymart:Number(ps.data.familymart_fee||0),seven:Number(ps.data.seven_eleven_fee||0)};const choices=[];if(ps.data.familymart_enabled)choices.push('<label><input type="radio" name="pickup" value="全家" data-fee="'+fees.familymart+'" required> 全家冷藏寄放<br><b>NT$ '+fees.familymart+'</b></label>');if(ps.data.seven_eleven_enabled)choices.push('<label><input type="radio" name="pickup" value="7-ELEVEN" data-fee="'+fees.seven+'" required> 7-ELEVEN 冷藏寄放<br><b>NT$ '+fees.seven+'</b></label>');$('pickupChoices').innerHTML=choices.join('')||'<div class="muted">目前沒有開放的超商寄放方式。</div>';document.querySelectorAll('input[name=pickup]').forEach(x=>x.addEventListener('change',updateTotals));await loadDate(selectedDate)}catch(e){setClosed('訂購資料讀取失敗，請重新整理頁面。');console.error(e)}}
 async function loadDate(d){$('flavors').innerHTML='<div class="muted">正在讀取當日口味…</div>';$('region').innerHTML='<option value="">正在讀取當日開放地區…</option>';$('globalCutChoice').style.display='none';const [rs,fs,master]=await Promise.all([sb.from('daily_order_regions').select('region_name').eq('order_date',d).eq('enabled',true).order('id'),sb.from('daily_order_flavors').select('id,flavor_id,product_name,flavor_name,price,quantity').eq('order_date',d).eq('enabled',true).order('id'),sb.from('flavors').select('id,image_url,flavor_type').eq('enabled',true)]);if(rs.error||fs.error){setMsg('當日開放地區或口味讀取失敗，請稍後再試。',true);return}$('region').innerHTML='<option value="">請選擇當日開放地區</option>'+(rs.data||[]).map(r=>'<option value="'+esc(r.region_name)+'">'+esc(r.region_name)+'</option>').join('');const imageMap=Object.fromEntries((master.data||[]).map(x=>[Number(x.id),x.image_url]));const typeMap=Object.fromEntries((master.data||[]).map(x=>[Number(x.id),x.flavor_type||'']));flavors=(fs.data||[]).map(f=>({...f,image_url:imageMap[Number(f.flavor_id)]||'',flavor_type:typeMap[Number(f.flavor_id)]||''}));renderFlavors();$('globalCutChoice').style.display=flavors.some(f=>String(f.flavor_type||'').toLowerCase()==='filled')?'block':'none';updateTotals()}
 function renderFlavors(){$('flavors').innerHTML=flavors.map((f,i)=>'<div class="flavor">'+(f.image_url?'<img class="flavor-img" src="'+esc(f.image_url)+'" alt="'+esc(f.flavor_name)+'" loading="lazy">':'<div class="flavor-img empty">暫無圖片</div>')+'<div><b>'+esc(f.product_name||'涼糕')+'／'+esc(f.flavor_name)+'</b><span class="price">NT$ '+Number(f.price||0).toLocaleString()+'</span></div><div class="qty"><button type="button" onclick="changeQty('+i+',-1)">−</button><span id="q'+i+'">0</span><button type="button" onclick="changeQty('+i+',1)" '+(Number(f.quantity||0)>1?'':'disabled')+'>＋</button></div><div class="small" style="grid-column:2;color:'+(Number(f.quantity||0)>0?'#286c47':'#a43b35')+'">'+(Number(f.quantity||0)>1?'剩餘 '+Number(f.quantity||0)+' 盒':(Number(f.quantity||0)===1?'僅剩 1 盒，不開放此口味':'已售完'))+'</div></div>').join('');$('flavorEmpty').style.display=flavors.length?'none':'block'}
 function changeQty(i,n){const e=$('q'+i),stock=Number(flavors[i]?.quantity||0),next=Math.max(0,Math.min(stock,Number(e.textContent||0)+n));e.textContent=next;$('msg').innerHTML='';updateTotals()}
 function selectedItems(){return flavors.map((f,i)=>({product_name:f.product_name||'涼糕',flavor_id:Number(f.flavor_id),flavor_name:f.flavor_name,unit_price:Number(f.price||0),quantity:Number($('q'+i)?.textContent||0)})).filter(x=>x.quantity>0).map(x=>({...x,line_total:x.unit_price*x.quantity}))}
-function updateTotals(){const items=selectedItems(),qty=items.reduce((s,x)=>s+x.quantity,0),product=items.reduce((s,x)=>s+x.line_total,0),radio=document.querySelector('input[name=pickup]:checked'),fee=radio?Number(radio.dataset.fee||0):0;$('totalQty').textContent=qty+' 盒';$('productTotal').textContent=product.toLocaleString();$('storageFee').textContent=fee.toLocaleString();$('grandTotal').textContent=(product+fee).toLocaleString();$('submitBtn').disabled=qty<2||!selectedDate||!flavors.length;$('minimumNotice').textContent=qty<2?'最低訂購 2 盒，目前 '+qty+' 盒。':'已達最低訂購數量：'+qty+' 盒。';$('minimumNotice').className='notice '+(qty<2?'err':'ok')}
+function updateTotals(){const items=selectedItems(),qty=items.reduce((s,x)=>s+x.quantity,0),product=items.reduce((s,x)=>s+x.line_total,0),radio=document.querySelector('input[name=pickup]:checked'),fee=radio?Number(radio.dataset.fee||0):0,deliveryFee=deliveryFeeFor(qty);$('totalQty').textContent=qty+' 盒';$('productTotal').textContent=product.toLocaleString();$('storageFee').textContent=fee.toLocaleString();$('deliveryFee').textContent=deliveryFee.toLocaleString();$('grandTotal').textContent=(product+fee+deliveryFee).toLocaleString();const min=minimumQty();$('submitBtn').disabled=qty<min||!selectedDate||!flavors.length;$('minimumNotice').textContent=qty<min?'最低訂購 '+min+' 盒，目前 '+qty+' 盒。':(policyActive()?(deliveryFee?'未滿 4 盒，運送費 NT$190；超商寄放費另計。':'滿 4 盒，運送費免收；超商寄放費另計。'):'已達最低訂購數量：'+qty+' 盒。');$('minimumNotice').className='notice '+(qty<min?'err':'ok')}
 $('orderForm').addEventListener('submit',async e=>{
 e.preventDefault();
 $('submitBtn').disabled=true;
 $('msg').innerHTML='';
 try{
   const items=selectedItems(),totalQty=items.reduce((s,x)=>s+x.quantity,0);
-  if(totalQty<2)throw new Error('最低訂購 2 盒，請先選滿 2 盒後再送出訂單。');
+  if(totalQty<minimumQty())throw new Error(policyActive()?'2027 年 2 月 10 日起至少選擇 1 盒。':'目前最低訂購 2 盒，請先選滿 2 盒後再送出訂單。');
   const region=$('region').value,radio=document.querySelector('input[name=pickup]:checked');
   if(!selectedDate)throw new Error('請選擇訂購日期。');
   if(!region)throw new Error('請選擇當日開放地區。');
@@ -52,7 +52,7 @@ try{
   if(!countyCityPattern.test(storeName))throw new Error('門市名稱需先寫縣市名稱，例如：新北市板橋○○店，請補上縣市後再送出訂單。');
   const last5=$('last5').value.trim();
   if(!/^[0-9]{5}$/.test(last5))throw new Error('匯款後五碼必須是 5 位數字。');
-  const productTotal=items.reduce((s,x)=>s+x.line_total,0),fee=Number(radio.dataset.fee||0),total=productTotal+fee;
+  const productTotal=items.reduce((s,x)=>s+x.line_total,0),fee=Number(radio.dataset.fee||0),deliveryFee=deliveryFeeFor(totalQty),total=productTotal+fee+deliveryFee;
   const order=await sb.rpc('create_cooling_pickup_order',{
     p_name:name,
     p_phone:phone,
@@ -72,13 +72,13 @@ try{
   const data=Array.isArray(order.data)?order.data[0]:order.data;
   if(!data?.id||!data?.order_number)throw new Error('訂單建立結果異常，請稍後再試。');
   $('resultOrder').textContent=data.order_number;
-  $('resultDetail').innerHTML='<b>'+formatDate(selectedDate)+'</b><br>NT$ '+Number(data.total_amount).toLocaleString()+'<br>超商：'+esc(radio.value)+'／'+esc(storeName);
+  $('resultDetail').innerHTML='<b>'+formatDate(selectedDate)+'</b><br>商品小計：NT$ '+productTotal.toLocaleString()+'<br>運送費：NT$ '+deliveryFee.toLocaleString()+'<br>超商寄放費：NT$ '+fee.toLocaleString()+'<br>應付總額：NT$ '+Number(data.total_amount).toLocaleString()+'<br>超商：'+esc(radio.value)+'／'+esc(storeName);
   $('result').classList.add('show');
   $('orderForm').style.display='none';
   window.scrollTo({top:0,behavior:'smooth'});
 }catch(err){
   setMsg('訂單送出失敗：'+(err?.message||'請稍後再試。'),true);
-  $('submitBtn').disabled=selectedItems().reduce((s,x)=>s+x.quantity,0)<2;
+  $('submitBtn').disabled=selectedItems().reduce((s,x)=>s+x.quantity,0)<minimumQty();
 }
 });
 init();
