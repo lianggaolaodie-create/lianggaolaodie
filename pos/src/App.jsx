@@ -23,7 +23,7 @@ export default function App() {
   const [stallSalesLoading, setStallSalesLoading] = useState(false)
   const [onlineOrders, setOnlineOrders] = useState([])
   const [onlineLoading, setOnlineLoading] = useState(false)
-  const [dailyStats, setDailyStats] = useState({ cashier: { boxes: 0, amount: 0 }, stall: { boxes: 0, amount: 0 }, online: { boxes: 0, amount: 0, storage: 0 } })
+  const [dailyStats, setDailyStats] = useState({ cashier: { boxes: 0, amount: 0 }, stall: { boxes: 0, amount: 0 }, online: { boxes: 0, amount: 0, storage: 0, delivery: 0 } })
   const [statsLoading, setStatsLoading] = useState(false)
   const scanRef = useRef(null)
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
