@@ -50,7 +50,7 @@ $('orderForm').addEventListener('submit',e=>{
   const line=['🍡 老爹．涼糕｜送到府訂單（官網待確認）','配送日期：'+d,'地區：'+r,'收件人：'+customerName,'電話：'+customerPhone,'地址：'+address,'付款方式：貨到付款',cut?'包餡切法：'+cut:'','訂購內容：',...a.map(x=>'・'+x.name+' × '+x.quantity),'商品小計：NT$ '+product.toLocaleString(),'宅配運費：NT$ '+fee.toLocaleString(),'應付金額：NT$ '+(product+fee).toLocaleString(),note?'備註：'+note:''].filter(Boolean).join('\n');
   stagedOrder={d,r,a,q,customerName,customerPhone,address,note,cut,product,fee,line};
   sessionStorage.setItem('laodie_home_delivery_pending',JSON.stringify(stagedOrder));
-  const lineUrl='https://line.me/R/oaMessage/%40502iugah/?'+encodeURIComponent(line);
+  const lineUrl='https://line.me/R/oaMessage/%40992mpkkn/?'+encodeURIComponent(line);
   const popup=window.open(lineUrl,'_blank');
   if(!popup){const link=document.createElement('a');link.href=lineUrl;link.target='_blank';link.rel='noopener';link.click();}
   btn.style.display='none';
