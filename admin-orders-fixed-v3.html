@@ -6,6 +6,25 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f3ef;color:#30241d;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}.shell{max-width:1100px;margin:auto;padding:12px}.hidden{display:none!important}.top,.head,.sectiontitle,.actions,.searchrow{display:flex;gap:8px}.top,.head,.sectiontitle{align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:900}.btn{border:0;border-radius:10px;padding:11px 15px;background:#8d5939;color:#fff;font-weight:900;font-size:15px;touch-action:manipulation}.gray{background:#6d625b}.red{background:#e94343}.green{background:#18a96a}.small{padding:9px 12px;font-size:13px}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.nav button{border:0;border-radius:10px;padding:12px;background:#ebe4de;font-weight:900}.nav button.active{background:#8d5939;color:#fff}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat,.section,.dailybox,.order-card,.customer-card,.card{background:#fff;border:1px solid #e3d9d1;border-radius:15px;padding:12px}.stat{text-align:center;cursor:pointer;transition:transform .15s;touch-action:manipulation;user-select:none}.stat:focus-visible,.stat.active{outline:3px solid #8d5939;outline-offset:2px}.stat b{display:block;font-size:28px}.section{margin:10px 0}.pickup{background:#fff3f4}.home{background:#eef8ff}.searchrow{margin-top:8px}.search{flex:1;min-width:0;border:1px solid #ddd2ca;border-radius:10px;padding:12px;font:inherit}.order-card,.customer-card{margin-top:8px}.order-top{display:flex;justify-content:space-between;gap:8px}.order-no{font-weight:900}.muted{color:#786e68;line-height:1.6}.status{color:#fff;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:900;height:max-content}.paid{background:#12b86a}.pending{background:#e94343}.stored{background:#168fe4}.delivering,.done{background:#168fe4}.person{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:9px 0}.flavors{background:#fff4f4;border-radius:9px;padding:8px;display:flex;gap:6px;flex-wrap:wrap}.chip{padding:6px 9px;border-radius:8px;background:#ffe9b8;font-weight:800;font-size:13px}.summary{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}.actions{justify-content:flex-end;margin-top:9px}.notice{padding:10px;border-radius:10px;background:#edf8f1;color:#286c47;margin-top:8px}.err{background:#fff0ef;color:#a43b35}.login{max-width:520px;margin:60px auto}.field{margin:12px 0}.field label{display:block;font-weight:900;margin-bottom:6px}.field input,.field select{width:100%;padding:12px;border:1px solid #ddd2ca;border-radius:10px;font:inherit}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e5dcd5;border-radius:10px;padding:10px;margin-top:8px}.grow{flex:1}@media(max-width:700px){.brand{font-size:19px}.stats{grid-template-columns:repeat(2,1fr)}.person{grid-template-columns:1fr}.top{align-items:flex-start}.head{align-items:flex-start}.nav button{font-size:13px;padding:10px 4px}}
 button,input,select{pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-width:0;margin:0}
+.shell{width:100%;max-width:1100px;min-width:0;margin-left:auto;margin-right:auto}
+#app,#loginView,#orders,#customers,#daily{min-width:0;width:100%}
+@media(max-width:700px){
+  body{overflow-x:hidden}
+  .shell{width:100%;max-width:none;margin:0;padding:12px}
+  .top,.head,.sectiontitle{width:100%;min-width:0;flex-wrap:wrap;gap:8px}
+  .top .brand{min-width:0;max-width:calc(100% - 76px);overflow-wrap:anywhere}
+  .nav{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .nav button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .stats{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stat,.section,.dailybox,.order-card,.customer-card,.card{min-width:0;max-width:100%}
+  .head>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+  .head input[type=date]{max-width:100%;min-width:0}
+  .searchrow{width:100%;min-width:0;flex-wrap:wrap}
+  .search{width:100%;min-width:0}
+  .order-top,.summary,.actions{min-width:0;flex-wrap:wrap}
+  .person{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
