@@ -25,6 +25,20 @@ html,body{width:100%;min-width:0;margin:0}
   .order-top,.summary,.actions{min-width:0;flex-wrap:wrap}
   .person{grid-template-columns:minmax(0,1fr)}
 }
+/* MOBILE WIDTH/SCROLL FIX: keep the admin canvas locked to the device viewport */
+html,body{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+body{position:relative!important}
+#app.shell,#loginView.shell{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+#app.shell.hidden,#loginView.shell.hidden{display:none!important}
+#app>*{max-width:100%!important;min-width:0!important}
+#app .section,#app .dailybox,#app .order-card,#app .customer-card,#app .nav,#app .stats{width:100%;max-width:100%;min-width:0}
+#app .row,#app .order-top,#app .summary,#app .actions,#app .searchrow{max-width:100%;min-width:0;flex-wrap:wrap}
+@media(max-width:700px){
+  html,body{overflow-x:clip!important;overscroll-behavior-x:none}
+  #app.shell,#loginView.shell{width:100vw!important;max-width:100vw!important;padding-left:12px!important;padding-right:12px!important}
+  #app .nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
